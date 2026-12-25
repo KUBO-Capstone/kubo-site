@@ -395,7 +395,7 @@ main {
   --phone: 290px;
   position: relative;
   width: var(--phone);
-  padding: calc(var(--phone) * 0.028);
+  padding: calc(var(--phone) * 0.018);
   border-radius: calc(var(--phone) * 0.145);
   background: #14110f;
   box-shadow: 0 0 0 1.5px #4a4644, var(--shadow-phone);
@@ -404,14 +404,14 @@ main {
 .phone img {
   width: 100%;
   aspect-ratio: 390 / 844;
-  border-radius: calc(var(--phone) * 0.12);
+  border-radius: calc(var(--phone) * 0.127);
   background: #fff;
 }
 
 .phone::after {
   content: '';
   position: absolute;
-  top: calc(var(--phone) * 0.066);
+  top: calc(var(--phone) * 0.056);
   left: 50%;
   width: calc(var(--phone) * 0.034);
   height: calc(var(--phone) * 0.034);
@@ -1150,8 +1150,11 @@ main {
   outline: none;
 }
 
+/* Kept at its own height: stretched to match longer text, the frame would
+   grow a thick bottom bezel. */
 .lesson > .phone {
   --phone: 262px;
+  align-self: start;
 }
 
 /* One lesson at a time once guide.js is running; all of them without it. */

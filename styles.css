@@ -593,22 +593,66 @@ main {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  padding-top: 40px;
 }
 
+/* Each step is a price tag: the top corners are cut, a string goes through the
+   hole, and the picture's colour is the tag's upper part. The white starts
+   where the colour ends, and the shadow is a filter so it follows the shape. */
 .step {
-  overflow: hidden;
+  --art: 280px;
+  position: relative;
   padding-bottom: 30px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: linear-gradient(var(--card), var(--card)) bottom / 100% calc(100% - var(--art) + 1px) no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 14px 16px rgba(34, 31, 31, 0.13));
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  left: calc(50% - 24px);
+  z-index: 1;
+  width: 48px;
+  height: 90px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 90' fill='none' stroke='%23a67c45' stroke-width='2.600' stroke-linecap='round'%3E%3Cpath d='M24 85C22 66 9 34 18 13 23 1 37 3 36 17 35 31 29 40 27 50'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .step-art {
+  --cut: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 84'%3E%3Cpath d='M0 84V80Q0 70 7.500 63L65 10.200Q76 0 90 0H100V84Z'/%3E%3C/svg%3E");
+  --cut-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 84'%3E%3Cpath d='M100 84V80Q100 70 92.500 63L35 10.200Q24 0 10 0H0V84Z'/%3E%3C/svg%3E");
+  --tag:
+    var(--cut) 0 0 / 100px 84px no-repeat,
+    var(--cut-right) 100% 0 / 100px 84px no-repeat,
+    radial-gradient(circle at 50% 35px, transparent 8.500px, #000 9px) 50% 0 / calc(100% - 198px) 84px no-repeat,
+    linear-gradient(#000, #000) 0 100% / 100% calc(100% - 83px) no-repeat;
+  position: relative;
   display: grid;
   place-items: center;
-  height: 232px;
+  height: var(--art);
   margin-bottom: 26px;
+  padding-top: 52px;
   overflow: hidden;
+  -webkit-mask: var(--tag);
+  mask: var(--tag);
+}
+
+/* The ring around the hole. */
+.step-art::before {
+  content: '';
+  position: absolute;
+  top: 19px;
+  left: calc(50% - 16px);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--card);
 }
 
 .step-art img {
+  max-width: calc(100% - 32px);
   border-radius: 16px;
   box-shadow: 0 14px 26px -14px rgba(34, 31, 31, 0.4);
 }
@@ -1460,6 +1504,7 @@ main {
   }
 
   .steps {
+    row-gap: 72px;
     max-width: 480px;
     margin: 0 auto;
   }

@@ -1,5 +1,6 @@
 // The guide shows one lesson at a time and remembers which are done, in this
 // browser only. Without this script, every lesson is on the page in order.
+const { t } = window.kuboLanguage;
 const STORE = 'kubo.guide.done';
 const guide = document.getElementById('guide');
 const lessons = [...guide.querySelectorAll('.lesson')];
@@ -47,16 +48,16 @@ function openLesson(id, { focus = false } = {}) {
 function drawProgress() {
   const all = done.size === ids.length;
   document.querySelector('.progress-house').style.setProperty('--built', `${(done.size / ids.length) * 100}%`);
-  document.getElementById('progress-title').textContent = all ? 'Your kubo is built!' : 'Build your kubo';
-  document.getElementById('progress-text').textContent = `${done.size} of ${ids.length} lessons done`;
+  document.getElementById('progress-title').textContent = t(all ? 'Your kubo is built!' : 'Build your kubo');
+  document.getElementById('progress-text').textContent = t('{done} of {all} lessons done', { done: done.size, all: ids.length });
   links.forEach((link) => {
     const isDone = done.has(link.hash.slice(1));
     link.classList.toggle('is-done', isDone);
     link.querySelector('.sr-only')?.remove();
-    if (isDone) link.insertAdjacentHTML('beforeend', '<span class="sr-only">(done)</span>');
+    if (isDone) link.insertAdjacentHTML('beforeend', `<span class="sr-only" data-live>${t('(done)')}</span>`);
   });
   lessons.forEach((lesson) => {
-    lesson.querySelector('[data-done]').textContent = done.has(lesson.id) ? 'Done. Undo?' : 'Mark as done';
+    lesson.querySelector('[data-done]').textContent = t(done.has(lesson.id) ? 'Done. Undo?' : 'Mark as done');
   });
 }
 
@@ -78,6 +79,8 @@ addEventListener('hashchange', () => {
   const id = currentId();
   if (id) openLesson(id, { focus: true });
 });
+
+document.addEventListener('kubo:language', drawProgress);
 
 guide.classList.add('is-live');
 const linked = currentId();

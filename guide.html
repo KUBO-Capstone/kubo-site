@@ -17,6 +17,7 @@
   <link rel="icon" href="assets/images/icon-192.png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
+  <script src="lang.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,8 +25,12 @@
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Kubo home">
       <img src="assets/images/logo.webp" width="360" height="354" alt="">
-      <span>Kubo</span>
+      <span>KUBO</span>
     </a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" value="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" value="fil" lang="fil" aria-pressed="false">Filipino</button>
+    </div>
     <nav class="site-nav" aria-label="Main">
       <a class="nav-link" href="features.html">Features</a>
       <a class="nav-link" href="guide.html" aria-current="page">Guide</a>
@@ -47,8 +52,8 @@
             <img src="assets/images/logo.webp" width="360" height="354" alt="">
           </div>
           <p>
-            <strong id="progress-title">Build your kubo</strong>
-            <span id="progress-text" role="status">0 of 12 lessons done</span>
+            <strong id="progress-title" data-live>Build your kubo</strong>
+            <span id="progress-text" role="status" data-live>0 of 12 lessons done</span>
           </p>
         </div>
         <nav aria-label="Lessons">
@@ -90,16 +95,16 @@
             <h2>Install Kubo</h2>
             <ol class="lesson-steps">
               <li>On your Android phone, open the <a class="text-link" href="download.html">Download page</a> and tap Download Kubo.</li>
-              <li>Open <strong>kubo.apk</strong> when it finishes. If Android asks, allow your browser to install apps.</li>
+              <li>Open <strong>kubo.apk</strong> when it finishes. If Android blocks it, tap <strong>Settings</strong> and turn on <strong>Allow apps from this source</strong>. <a class="text-link" href="download.html#allow-install">See how</a></li>
               <li>Tap <strong>Install</strong>, then open Kubo.</li>
             </ol>
             <p class="lesson-tip">You only do this once. When a new version is out, Kubo tells you, and tapping Update installs it over the old one.</p>
             <div class="lesson-actions">
-              <button type="button" class="button button-green button-small" data-done>Mark as done</button>
+              <button type="button" class="button button-green button-small" data-done data-live>Mark as done</button>
               <a class="button button-quiet button-small" href="#create-account">Next lesson<span class="icon i-arrow" aria-hidden="true"></span></a>
             </div>
           </div>
-          <div class="phone"><img src="assets/screens/home.webp" width="640" height="1385" alt="Kubo home screen" loading="lazy"></div>
+          <div class="phone"><img src="assets/screens/home.webp" data-src-fil="assets/screens/home-fil.webp" width="640" height="1385" alt="Kubo home screen" loading="lazy"></div>
         </article>
         <article class="card lesson" id="create-account" tabindex="-1">
           <div class="lesson-body">
@@ -112,7 +117,7 @@
             </ol>
             <p class="lesson-tip">A short tour opens the first time you sign in. You can see it again under Help and Guide.</p>
             <div class="lesson-actions">
-              <button type="button" class="button button-green button-small" data-done>Mark as done</button>
+              <button type="button" class="button button-green button-small" data-done data-live>Mark as done</button>
               <a class="button button-quiet button-small" href="#complete-profile">Next lesson<span class="icon i-arrow" aria-hidden="true"></span></a>
             </div>
           </div>
@@ -129,7 +134,7 @@
             </ol>
             <p class="lesson-tip">Your number stays hidden from other people unless you turn on Show Contact Number.</p>
             <div class="lesson-actions">
-              <button type="button" class="button button-green button-small" data-done>Mark as done</button>
+              <button type="button" class="button button-green button-small" data-done data-live>Mark as done</button>
               <a class="button button-quiet button-small" href="#list-your-harvest">Next lesson<span class="icon i-arrow" aria-hidden="true"></span></a>
             </div>
           </div>
@@ -148,7 +153,7 @@
             </ol>
             <p class="lesson-tip">Not harvested yet? Turn on Pre-order and set the date you expect to harvest.</p>
             <div class="lesson-actions">
-              <button type="button" class="button button-green button-small" data-done>Mark as done</button>
+              <button type="button" class="button button-green button-small" data-done data-live>Mark as done</button>
               <a class="button button-quiet button-small" href="#check-the-price">Next lesson<span class="icon i-arrow" aria-hidden="true"></span></a>
             </div>
           </div>
@@ -165,7 +170,7 @@
             </ol>
             <p class="lesson-tip">When you make a listing, the form also shows the market average. Tap Use to fill it in as your price.</p>
             <div class="lesson-actions">
-              <button type="button" class="button button-green button-small" data-done>Mark as done</button>
+              <button type="button" class="button button-green button-small" data-done data-live>Mark as done</button>
               <a class="button button-quiet button-small" href="#answer-offers">Next lesson<span class="icon i-arrow" aria-hidden="true"></span></a>
             </div>
           </div>
@@ -183,7 +188,7 @@
             </ol>
             <p class="lesson-tip">Accepting is final, and the order starts right away.</p>
             <div class="lesson-actions">
-              <button type="button" class="button button-green button-small" data-done>Mark as done</button>
+              <button type="button" class="button button-green button-small" data-done data-live>Mark as done</button>
               <a class="button button-quiet button-small" href="#hand-it-over">Next lesson<span class="icon i-arrow" aria-hidden="true"></span></a>
             </div>
           </div>
@@ -201,7 +206,7 @@
             </ol>
             <p class="lesson-tip">Add photos of how you packed it. The buyer sees them on the order.</p>
             <div class="lesson-actions">
-              <button type="button" class="button button-green button-small" data-done>Mark as done</button>
+              <button type="button" class="button button-green button-small" data-done data-live>Mark as done</button>
               <a class="button button-quiet button-small" href="#add-your-farm">Next lesson<span class="icon i-arrow" aria-hidden="true"></span></a>
             </div>
           </div>
@@ -218,7 +223,7 @@
             </ol>
             <p class="lesson-tip">Once your farm is verified, you can also offer Pickup at the Farm.</p>
             <div class="lesson-actions">
-              <button type="button" class="button button-green button-small" data-done>Mark as done</button>
+              <button type="button" class="button button-green button-small" data-done data-live>Mark as done</button>
               <a class="button button-quiet button-small" href="#find-produce">Next lesson<span class="icon i-arrow" aria-hidden="true"></span></a>
             </div>
           </div>
@@ -236,7 +241,7 @@
             </ol>
             <p class="lesson-tip">Open a listing to see how its price compares with the market average.</p>
             <div class="lesson-actions">
-              <button type="button" class="button button-green button-small" data-done>Mark as done</button>
+              <button type="button" class="button button-green button-small" data-done data-live>Mark as done</button>
               <a class="button button-quiet button-small" href="#make-an-offer">Next lesson<span class="icon i-arrow" aria-hidden="true"></span></a>
             </div>
           </div>
@@ -254,7 +259,7 @@
             </ol>
             <p class="lesson-tip">Want to ask something first? Tap Message on the listing.</p>
             <div class="lesson-actions">
-              <button type="button" class="button button-green button-small" data-done>Mark as done</button>
+              <button type="button" class="button button-green button-small" data-done data-live>Mark as done</button>
               <a class="button button-quiet button-small" href="#get-your-order">Next lesson<span class="icon i-arrow" aria-hidden="true"></span></a>
             </div>
           </div>
@@ -272,7 +277,7 @@
             </ol>
             <p class="lesson-tip">Tap Order Received only when the produce is in your hands. It closes the deal and cannot be undone.</p>
             <div class="lesson-actions">
-              <button type="button" class="button button-green button-small" data-done>Mark as done</button>
+              <button type="button" class="button button-green button-small" data-done data-live>Mark as done</button>
               <a class="button button-quiet button-small" href="#leave-a-review">Next lesson<span class="icon i-arrow" aria-hidden="true"></span></a>
             </div>
           </div>
@@ -289,7 +294,7 @@
             </ol>
             <p class="lesson-tip">The farmer can review you too. Good reviews help both of you with the next deal.</p>
             <div class="lesson-actions">
-              <button type="button" class="button button-green button-small" data-done>Mark as done</button>
+              <button type="button" class="button button-green button-small" data-done data-live>Mark as done</button>
               <a class="button button-quiet button-small" href="download.html">Download Kubo<span class="icon i-arrow" aria-hidden="true"></span></a>
             </div>
           </div>

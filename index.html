@@ -17,6 +17,7 @@
   <link rel="icon" href="assets/images/icon-192.png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
+  <script src="lang.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -24,8 +25,12 @@
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Kubo home">
       <img src="assets/images/logo.webp" width="360" height="354" alt="">
-      <span>Kubo</span>
+      <span>KUBO</span>
     </a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" value="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" value="fil" lang="fil" aria-pressed="false">Filipino</button>
+    </div>
     <nav class="site-nav" aria-label="Main">
       <a class="nav-link" href="features.html">Features</a>
       <a class="nav-link" href="guide.html">Guide</a>
@@ -37,7 +42,7 @@
     <section class="hero">
       <div>
         <h1>Fresh harvests, <span class="title-pill">straight from the farmer</span></h1>
-        <p class="hero-lede">
+        <p class="hero-lede" data-t="hero-lede">
           List your <span class="word word-tomato"><span class="icon i-basket" aria-hidden="true"></span>harvest</span>,
           check the <span class="word word-mango"><span class="icon i-chart" aria-hidden="true"></span>market price</span>,
           make an <span class="word word-leaf"><span class="icon i-tag" aria-hidden="true"></span>offer</span>, and meet at the
@@ -53,7 +58,7 @@
       <div class="house">
         <img class="house-roof" src="assets/images/roof.webp" width="760" height="348" alt="">
         <img class="house-stilts" src="assets/images/stilts.webp" width="620" height="165" alt="">
-        <div class="phone"><img src="assets/screens/home.webp" width="640" height="1385" alt="Kubo home screen with tomatoes, mangoes, red onions and ampalaya for sale near Los Baños" fetchpriority="high"></div>
+        <div class="phone"><img src="assets/screens/home.webp" data-src-fil="assets/screens/home-fil.webp" width="640" height="1385" alt="Kubo home screen with tomatoes, mangoes, red onions and ampalaya for sale near Los Baños" fetchpriority="high"></div>
       </div>
     </section>
 

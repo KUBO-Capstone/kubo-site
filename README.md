@@ -19,6 +19,17 @@ Then, once it has an address, change `og:image` near the top of each page to
 the full one (`https://your-domain/assets/images/share.jpg`). Messenger and
 Facebook need that to show the picture when someone shares the link.
 
+## English and Filipino
+
+The switch in the header changes the whole page and is remembered in that
+browser. The pages are written in English, and `fil.js` has the Filipino of
+each text by its English, the way `fil.dart` does in the app.
+
+When you change a text in a page, change its line in `fil.js` too: the English
+there has to match exactly, bold tags and links included. A text with no match
+stays in English. Text that a script writes goes through `t('...')` and is
+marked `data-live` in the page.
+
 ## What to change when the app changes
 
 | When | Change |
@@ -33,6 +44,8 @@ The header and footer are repeated in all four pages, so change them in each.
 ## Files
 
 - `styles.css`: everything visual. Colours are at the top and match the app's.
+- `lang.js`: switches between English and Filipino.
+- `fil.js`: the Filipino text.
 - `main.js`: fades sections in on scroll.
 - `guide.js`: shows one lesson at a time and remembers which are done.
 - `download.js`: shows the current version.

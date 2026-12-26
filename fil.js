@@ -360,8 +360,8 @@ window.KUBO_FIL = {
     'I-tap ang <strong>Magpatuloy gamit ang Google</strong> (Continue with Google), o ang <strong>Gumawa ng Account</strong> (Create Account) para mag-sign up gamit ang email mo.',
   'With email, fill in your name, password, contact number and address.':
     'Kung email, ilagay ang pangalan, password, contact number at address mo.',
-  'A short tour opens the first time you sign in. You can see it again under Help and Guide.':
-    'May maikling tour sa unang pag-sign in mo. Makikita mo ulit ito sa Tulong at Gabay (Help and Guide).',
+  'Help and Guide opens the first time you sign in. You can open it again from Account Settings.':
+    'Bubukas ang Tulong at Gabay (Help and Guide) sa unang pag-sign in mo. Mabubuksan mo ulit ito mula sa Account Settings.',
   'Kubo sign-in screen with Google, email and create account':
     'Sign-in screen ng Kubo na may Google, email at paggawa ng account',
 

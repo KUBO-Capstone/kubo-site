@@ -46,7 +46,6 @@ The header and footer are repeated in all four pages, so change them in each.
 - `styles.css`: everything visual. Colours are at the top and match the app's.
 - `lang.js`: switches between English and Filipino.
 - `fil.js`: the Filipino text.
-- `main.js`: fades sections in on scroll.
 - `guide.js`: shows one lesson at a time and remembers which are done.
 - `download.js`: shows the current version.
 - `assets/screens/`: the app's real screens, drawn from its code with made-up

@@ -1429,20 +1429,6 @@ main {
   text-underline-offset: 3px;
 }
 
-/* Appearing on scroll ------------------------------------------------------ */
-
-/* Only once main.js has added the class, so nothing hides without it. */
-.has-reveal .reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.45s ease, transform 0.55s var(--ease);
-}
-
-.has-reveal .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
 /* Smaller screens ---------------------------------------------------------- */
 
 @media (max-width: 1130px) {
@@ -1676,12 +1662,6 @@ main {
 
   .strip-set[aria-hidden] {
     display: none;
-  }
-
-  .has-reveal .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   .progress-house img:last-child,

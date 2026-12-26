@@ -48,6 +48,8 @@ The header and footer are repeated in all four pages, so change them in each.
 - `fil.js`: the Filipino text.
 - `guide.js`: shows one lesson at a time and remembers which are done.
 - `download.js`: shows the current version.
+- `assets/images/*.svg`: the crates, baskets and field, drawn for this site.
+  They have no text, so they need no Filipino.
 - `assets/screens/`: the app's real screens, drawn from its code with made-up
   people, listings and prices.
 

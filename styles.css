@@ -351,7 +351,7 @@ main {
   display: block;
   max-width: calc(var(--page) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 0 var(--gutter) 120px;
+  padding: 0 var(--gutter) 64px;
 }
 
 .section {
@@ -370,6 +370,10 @@ main {
   .poster {
     border-radius: 46px;
     corner-shape: squircle;
+  }
+
+  .poster {
+    border-radius: 20px 20px 46px 46px;
   }
 
   .button {
@@ -401,11 +405,17 @@ main {
   color: var(--ink-soft);
 }
 
+/* A small price tag, pointed where its hole is. */
 .label {
-  margin-bottom: 12px;
+  width: fit-content;
+  margin-bottom: 14px;
+  padding: 4px 14px 5px 30px;
+  border-radius: 0 9px 9px 0;
+  background: radial-gradient(circle at 17px 50%, transparent 3.5px, var(--green-soft) 4px);
+  clip-path: polygon(13px 0, 100% 0, 100% 100%, 13px 100%, 0 50%);
   font-size: 15px;
   font-weight: 600;
-  color: var(--green);
+  color: var(--green-dark);
 }
 
 .page-hero {
@@ -581,6 +591,18 @@ main {
   background: radial-gradient(closest-side, rgba(61, 107, 31, 0.3), transparent);
 }
 
+/* The day's harvest, set down in front of the house. */
+.house-goods {
+  position: absolute;
+  bottom: -12px;
+  z-index: 3;
+  width: 124px;
+  max-width: none;
+}
+
+.house-goods-left { left: -68px; }
+.house-goods-right { right: -62px; width: 114px; }
+
 @keyframes roof-on {
   0% { opacity: 0; transform: translateY(-46px) rotate(-3deg); }
   65% { opacity: 1; transform: translateY(5px) rotate(0.6deg); }
@@ -715,18 +737,47 @@ main {
   padding: 4px 18px 20px 0;
 }
 
+/* A row of market stalls: each poster hangs its goods under a striped awning.
+   Eight stripes across, and every stripe ends in its own scallop. */
 .poster {
+  --stripe: 30.5px;
+  position: relative;
   display: flex;
   flex: none;
   flex-direction: column;
   align-items: center;
-  width: 244px;
-  height: 500px;
-  padding: 28px 20px 0;
+  width: calc(var(--stripe) * 8);
+  height: 548px;
+  padding: 88px 20px 0;
   overflow: hidden;
-  border-radius: 26px;
+  border-radius: 14px 14px 26px 26px;
   color: #fff;
   text-align: center;
+}
+
+.poster::before,
+.poster::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% 49px no-repeat, radial-gradient(circle at 50% 0, #000 14.8px, transparent 15.4px) 0 48px / var(--stripe) 16px repeat-x;
+  mask: linear-gradient(#000, #000) 0 0 / 100% 49px no-repeat, radial-gradient(circle at 50% 0, #000 14.8px, transparent 15.4px) 0 48px / var(--stripe) 16px repeat-x;
+}
+
+.poster::before {
+  z-index: 1;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.2), transparent 40%, rgba(0, 0, 0, 0.1) 74%, transparent 76%),
+    repeating-linear-gradient(90deg, var(--awning) 0 var(--stripe), #fff6e3 var(--stripe) calc(var(--stripe) * 2));
+}
+
+/* Its shade on the stall. */
+.poster::after {
+  top: 7px;
+  background: rgba(0, 0, 0, 0.2);
 }
 
 .poster h3 {
@@ -748,11 +799,11 @@ main {
   box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.25);
 }
 
-.poster-green { background: #0b6a38; }
-.poster-tomato { background: #ad3d22; }
-.poster-mango { background: #f3c14b; color: #3a2800; }
-.poster-onion { background: #6e2a59; }
-.poster-leaf { background: #3f7320; }
+.poster-green { --awning: #12944f; background: #0b6a38; }
+.poster-tomato { --awning: #dc5636; background: #ad3d22; }
+.poster-mango { --awning: #e08a1e; background: #f3c14b; color: #3a2800; }
+.poster-onion { --awning: #a3478a; background: #6e2a59; }
+.poster-leaf { --awning: #6fae3f; background: #3f7320; }
 
 @keyframes strip {
   to { transform: translate3d(-50%, 0, 0); }
@@ -779,10 +830,17 @@ main {
   justify-self: center;
 }
 
+/* The price board of a public market: painted green, in a wooden frame. */
 .prices {
-  display: grid;
-  gap: 16px;
   margin-top: 28px;
+  padding: 6px 0;
+  border: 11px solid transparent;
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 90% at 22% 0, rgba(255, 255, 255, 0.09), transparent 60%) padding-box,
+    linear-gradient(#17472d, #123a25) padding-box,
+    linear-gradient(#cfa063, #b17d3c) border-box;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.35), var(--shadow);
 }
 
 .price-row {
@@ -790,7 +848,12 @@ main {
   grid-template-columns: 132px minmax(0, 1fr);
   align-items: center;
   gap: 18px;
-  padding: 22px 28px;
+  margin: 0 28px;
+  padding: 22px 0;
+}
+
+.price-row + .price-row {
+  border-top: 2px dashed rgba(255, 255, 255, 0.2);
 }
 
 .price-row strong {
@@ -798,17 +861,18 @@ main {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
-  color: var(--green);
+  color: #ffd766;
 }
 
 .price-row h3 {
   font-size: 18px;
+  color: #fff;
 }
 
 .price-row p {
   margin-top: 5px;
   font-size: 16px;
-  color: var(--ink-soft);
+  color: #cfe0d3;
 }
 
 /* Home: selling and buying ------------------------------------------------- */
@@ -854,8 +918,31 @@ main {
   color: var(--green);
 }
 
-.side .button {
+/* The button, and the crate or bag beside it. Without room for both, as with
+   the longer Filipino labels, the drawing goes underneath. */
+.side-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 20px;
+  width: 100%;
   margin-top: auto;
+}
+
+.side .checks {
+  margin-bottom: 24px;
+}
+
+.side-goods {
+  flex: 1 1 140px;
+  min-width: 0;
+  max-width: 196px;
+  margin: 0 -12px -20px auto;
+}
+
+.side-goods-bayong {
+  max-width: 180px;
 }
 
 /* Feature cards ------------------------------------------------------------ */
@@ -1404,6 +1491,16 @@ main {
 
 /* Footer ------------------------------------------------------------------- */
 
+/* The field the harvest comes from, planted right up to the footer. */
+.site-footer::before {
+  content: '';
+  display: block;
+  height: 210px;
+  background:
+    url('assets/images/field.svg') 50% calc(100% + 1px) / max(1700px, 100%) auto no-repeat,
+    linear-gradient(var(--bg) 60%, var(--night) 60%);
+}
+
 .site-footer {
   background: var(--night);
   color: #b7beb8;
@@ -1476,6 +1573,11 @@ main {
 /* Smaller screens ---------------------------------------------------------- */
 
 @media (max-width: 1130px) {
+  .house-goods-right {
+    right: -44px;
+    width: 92px;
+  }
+
   .footer-end {
     margin: 0 var(--gutter);
   }
@@ -1569,7 +1671,28 @@ main {
   }
 
   main {
-    padding-bottom: 88px;
+    padding-bottom: 44px;
+  }
+
+  .site-footer::before {
+    height: 150px;
+    background-size: 1150px auto;
+  }
+
+  .house-goods-left {
+    left: -29px;
+    width: 92px;
+  }
+
+  .house-goods-right {
+    right: -28px;
+    width: 86px;
+  }
+
+  .side-goods {
+    flex-basis: 130px;
+    max-width: 146px;
+    margin: 0 -8px -12px auto;
   }
 
   .site-header {
@@ -1617,7 +1740,8 @@ main {
   .price-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
-    padding: 22px 24px;
+    margin: 0 20px;
+    padding: 20px 0;
   }
 
   .side,
@@ -1665,6 +1789,19 @@ main {
   /* Nobody scans a code with the phone it is on. */
   .download-qr {
     display: none;
+  }
+}
+
+/* The smallest phones: the house already fills the width. */
+@media (max-width: 380px) {
+  .house-goods-left {
+    left: 2px;
+    width: 60px;
+  }
+
+  .house-goods-right {
+    right: 2px;
+    width: 58px;
   }
 }
 
